@@ -34,7 +34,12 @@ jobs:
           ./gradlew :TMessagesProj_App:tasks --all | grep -i assemble || true
 
       - name: Build
-        run: ./gradlew ${{ inputs.task }} --no-daemon
+        run: |
+          ./gradlew ${{ inputs.task }} --no-daemon \
+            -Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android
 
       - uses: actions/upload-artifact@v4
         with:
